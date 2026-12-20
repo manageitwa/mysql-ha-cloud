@@ -48,7 +48,7 @@ RUN \
     rm /tmp/consul.zip && \
     # Install ProxySQL
     wget https://github.com/sysown/proxysql/releases/download/v3.1.14/proxysql-3.1.14-1-centos9.x86_64.rpm -O /tmp/proxysql.rpm && \
-    echo "cbb6a11a98a4e0a33b7fd0d773fe670ff0d55ab2bb05fbb17d449e580284be89   /tmp/proxysql.rpm" | sha256sum -c && \
+    echo "cbb6a11a98a4e0a33b7fd0d773fe670ff0d55ab2bb05fbb17d449e580284be89 /tmp/proxysql.rpm" | sha256sum -c && \
     rpm -i /tmp/proxysql.rpm && \
     rm /tmp/proxysql.rpm && \
     # Create directories for Cluster Manager and snapshot

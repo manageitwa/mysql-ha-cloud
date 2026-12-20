@@ -1,4 +1,4 @@
-ARG MYSQL_VERSION=8.4.13
+ARG MYSQL_VERSION=8.4.13.1
 
 # ---- Builder: compile Python dependencies only ----
 FROM mysql:${MYSQL_VERSION}-oracle AS pybuild
@@ -37,7 +37,7 @@ RUN \
     wget https://repo.percona.com/yum/PERCONA-PACKAGING-KEY -O /tmp/percona.asc && \
     gpg --show-keys --with-colons /tmp/percona.asc | grep -q "^fpr:::::::::4D1BB29D63D98E422B2113B19334A25F8507EFA5:$" && \
     rpm --import /tmp/percona.asc && \
-    wget https://downloads.percona.com/downloads/Percona-XtraBackup-8.4/Percona-XtraBackup-8.4.0-7/binary/redhat/9/x86_64/percona-xtrabackup-84-8.4.0-7.1.el9.x86_64.rpm -O /tmp/xtrabackup.rpm && \
+    wget https://downloads.percona.com/downloads/Percona-XtraBackup-8.4/Percona-XtraBackup-8.4.0-8/binary/redhat/9/x86_64/percona-xtrabackup-84-8.4.0-8.1.el9.x86_64.rpm -O /tmp/xtrabackup.rpm && \
     rpm -i --define "_pkgverify_level all" /tmp/xtrabackup.rpm && \
     rm /tmp/xtrabackup.rpm /tmp/percona.asc && \
     # Install Consul CLI
@@ -47,8 +47,8 @@ RUN \
     rm /usr/local/bin/LICENSE.txt && \
     rm /tmp/consul.zip && \
     # Install ProxySQL
-    wget https://github.com/sysown/proxysql/releases/download/v3.1.11/proxysql-3.1.11-1-centos9.x86_64.rpm -O /tmp/proxysql.rpm && \
-    echo "c996543ea074a1fa6824e0c68a37bb4a878abb6e11979daeb3dea8962962fccb /tmp/proxysql.rpm" | sha256sum -c && \
+    wget https://github.com/sysown/proxysql/releases/download/v3.1.14/proxysql-3.1.14-1-centos9.x86_64.rpm -O /tmp/proxysql.rpm && \
+    echo "cbb6a11a98a4e0a33b7fd0d773fe670ff0d55ab2bb05fbb17d449e580284be89   /tmp/proxysql.rpm" | sha256sum -c && \
     rpm -i /tmp/proxysql.rpm && \
     rm /tmp/proxysql.rpm && \
     # Create directories for Cluster Manager and snapshot

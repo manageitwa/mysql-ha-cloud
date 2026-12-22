@@ -22,11 +22,7 @@ RUN \
     microdnf install -y --nodocs --setopt=install_weak_deps=0 \
         libev \
         lz4 \
-        # ProxySQL requires Perl. Only the interpreter is installed, as the full perl package also
-        # pulls in development tools and another version of Python.
         perl-interpreter \
-        perl-DBI \
-        perl-DBD-MySQL \
         procps \
         python3.14 \
         rsync \
